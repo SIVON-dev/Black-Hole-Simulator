@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Black Hole Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div id="container">
+        <canvas id="blackhole-canvas"></canvas>
+        
+        <!-- UI Controls -->
+        <div id="ui-overlay">
+            <div id="controls-panel">
+                <h3>Black Hole Controls</h3>
+                
+                <div class="control-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="accretion-toggle" checked>
+                        <span class="toggle-slider"></span>
+                        Accretion Disk
+                    </label>
+                </div>
+                
+                <div class="control-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="lensing-toggle" checked>
+                        <span class="toggle-slider"></span>
+                        Gravitational Lensing
+                    </label>
+                </div>
+                
+                <div class="control-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="grid-toggle" checked>
+                        <span class="toggle-slider"></span>
+                        Spacetime Grid
+                    </label>
+                </div>
+                
+                <div class="control-group">
+                    <label for="quality-select">Quality:</label>
+                    <select id="quality-select">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <button id="info-btn" class="info-button">ℹ️ Black Hole Info</button>
+                </div>
+                
+                <div class="control-group">
+                    <button id="tour-btn" class="tour-button">🎬 Start Guided Tour</button>
+                </div>
+            </div>
+            
+            <div id="info-panel" class="hidden">
+                <div class="info-content">
+                    <h3>Black Hole Physics</h3>
+                    <div class="info-section">
+                        <h4>Event Horizon</h4>
+                        <p>The black sphere represents the event horizon - the point of no return. Once anything crosses this boundary, it cannot escape the black hole's gravitational pull, not even light.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>Accretion Disk</h4>
+                        <p>The glowing ring around the black hole is the accretion disk. This is where matter spirals into the black hole, heating up to millions of degrees and emitting intense radiation.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>Gravitational Lensing</h4>
+                        <p>The distortion of the background stars demonstrates gravitational lensing. The black hole's immense gravity bends the path of light, creating this visual distortion effect.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>Spacetime Grid</h4>
+                        <p>The colored grid represents the fabric of spacetime itself. Notice how it warps and bends around the black hole, demonstrating Einstein's theory that gravity is the curvature of spacetime. The grid is fixed in space and only distorts due to the black hole's gravitational field.</p>
+                    </div>
+                    <button id="close-info" class="close-button">Close</button>
+                </div>
+            </div>
+            
+            <div id="tour-panel" class="hidden">
+                <div class="tour-content">
+                    <h3>Guided Tour</h3>
+                    <p id="tour-text">Welcome to the black hole simulation! Let's explore this fascinating cosmic phenomenon.</p>
+                    <div class="tour-controls">
+                        <button id="tour-prev">⏮ Previous</button>
+                        <button id="tour-next">Next ⏭</button>
+                        <button id="close-tour" class="close-button">End Tour</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Performance Monitor -->
+        <div id="performance-monitor">
+            <span id="fps-counter">FPS: 60</span>
+        </div>
+    </div>
+    
+    <script src="blackhole.js"></script>
+</body>
+</html>
